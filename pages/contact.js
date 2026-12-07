@@ -48,17 +48,21 @@ function ContactUs() {
       <section className="container-70 overflow-hidden">
         <ThankYou show={show} />
         <div className={`${show ? 'invisible hidden' : 'visible'} z-10`}>
-          <div className="mt-28 mb-12 pt-10 pb-8 sm:mt-20 sm:mb-10">
-            <h1 className="text-7xl sm:text-5xl">
+          <div className="mt-20 mb-10 pt-8 pb-6 sm:mt-14 sm:mb-8">
+            <span className="winter-eyebrow mb-4">Reach Out</span>
+            <h1 className="text-6xl font-bold text-snow sm:text-4xl leading-tight">
               Interested?
               <br />
               Let&apos;s talk!
             </h1>
-            <p className="mt-20 w-2/5 text-lg xl:w-3/5 sm:w-3/4 sm:text-base">
+            <p className="mt-10 w-2/5 text-lg text-snow-mist leading-relaxed xl:w-3/5 sm:w-full sm:text-base">
               Just fill this simple form in and we will contact you promptly.
               Hate forms? Drop us a line at{' '}
               <span>
-                <a className="text-blue" href="mailto:hnccbits@gmail.com">
+                <a
+                  className="text-glacier underline decoration-ice hover:decoration-glacier"
+                  href="mailto:hnccbits@gmail.com"
+                >
                   hnccbits@gmail.com
                 </a>
               </span>
@@ -94,17 +98,15 @@ function ContactUs() {
                 required
                 className="w-4/5"
               />
-              <button type="submit" className="mt-16 flex rounded-full">
+              <button type="submit" className="mt-14 flex rounded-full">
                 <Button
                   style={{ border: 'none' }}
-                  /* For Christmas Theme */
-                  // className="bg-primary-light text-primary"
-                  className="bg-primary-light text-primary hover:text-primary-light"
+                  className="bg-glacier text-midnight font-semibold hover:text-midnight"
                 >
                   <span
                     style={{
                       color: 'inherit',
-                      transition: 'all 300ms ease-in-out',
+                      transition: 'all 220ms ease-in-out',
                     }}
                     className="z-10"
                   >
@@ -132,30 +134,30 @@ function ThankYou({ show }) {
         show ? 'visible relative' : 'invisible'
       }`}
     >
-      <h1 className="text-7xl sm:text-5xl">
+      <h1 className="text-6xl font-bold text-snow sm:text-4xl">
         Thank You!
         <br />
         We&apos;ll be in touch shortly.
       </h1>
-      <p className="mt-20 w-3/5 text-lg xl:w-3/5 sm:w-3/4 sm:text-base">
+      <p className="mt-10 w-3/5 text-lg text-snow-mist xl:w-3/5 sm:w-full sm:text-base">
         Feel free to explore some interesting topics on our{' '}
         <span>
-          <a className="text-blue" href="https://blog.hnccbits.com/">
+          <a className="text-glacier underline" href="https://blog.hnccbits.com/">
             blog
           </a>
         </span>{' '}
         and roam around the{' '}
         <span>
-          <a className="text-blue" href="/">
+          <a className="text-glacier underline" href="/">
             website
           </a>
         </span>
       </p>
-      <div className="mt-16">
+      <div className="mt-12">
         <Button
           onClick={() => router.push('/')}
           style={{ border: 'none' }}
-          className="bg-primary-light text-primary hover:text-primary-light"
+          className="bg-glacier text-midnight font-semibold hover:text-midnight"
         >
           <span
             style={{

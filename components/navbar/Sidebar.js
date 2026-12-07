@@ -122,9 +122,7 @@ function Sidebar({ isMounted, unmount }) {
         >
           <Button
             style={{ border: 'none' }}
-            // className="bg-primary-light text-primary hover:text-primary-light xs:!py-3"
-            /* For Christmas theme */
-            className="bg-primary-light text-primary xs:!py-3"
+            className="bg-glacier text-midnight font-semibold !px-8 !py-3 hover:text-midnight"
           >
             <span style={SpanStyle}>Join Us</span>
           </Button>

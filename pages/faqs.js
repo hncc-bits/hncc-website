@@ -64,22 +64,25 @@ function FAQs() {
           content="HTML, CSS, JavaScript, ReactJS, NextJS, TailwindCSS, HnCC, Frequently Asked Question, FAQs, Hackathon & Coding Club, BIT Sindri, Dhanbad"
         />
       </Head>
-      <section className="container-70 pt-16 sm:pt-8 sm:w-4/5 xs:w-[85%]">
-        <div className="mt-6 mb-20 sm:mt-8 sm:mb-20 xs:mt-4 xs:mb-16">
-          <h1 className="text-6xl xl:text-5xl xl:leading-snug sm:text-4xl text-center">
-            Frequently Asked Question (FAQs) 🤔
+      <section className="container-70 pt-16 sm:pt-10 sm:w-4/5 xs:w-[90%]">
+        <div className="mt-6 mb-14 sm:mt-6 sm:mb-12 text-center">
+          <span className="winter-eyebrow mb-3">Answers & Info</span>
+          <h1 className="text-5xl font-bold xl:text-4xl sm:text-3xl text-center text-snow">
+            Frequently Asked Questions (FAQs)
           </h1>
         </div>
-        <div className="grid gap-4 sm:gap-2">
+        <div className="grid gap-4 sm:gap-3">
           {options.map(({ title, body }) => {
             return (
               <div className={styles.item} key={title.props.children}>
                 <button type="button" className={styles.title}>
-                  <h2 className="text-2xl text-left sm:text-xl">{title}</h2>
-                  <BsChevronRight className="ml-4 w-8 shrink-0" />
+                  <h2 className="text-xl font-medium text-left sm:text-lg">
+                    {title}
+                  </h2>
+                  <BsChevronRight className="ml-4 w-6 shrink-0" />
                 </button>
                 <div className={styles.body}>
-                  <div className="text-left text-lg">{body}</div>
+                  <div className="text-left text-base">{body}</div>
                 </div>
               </div>
             );

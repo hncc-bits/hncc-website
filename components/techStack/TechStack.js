@@ -1,9 +1,29 @@
 import { useEffect, useRef } from 'react';
 import Styles from './tech-stack.module.css';
 
+function useRevealOnScroll() {
+  const ref = useRef();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (ref.current) {
+        if (window.innerHeight + 100 > ref.current.getBoundingClientRect().y) {
+          ref.current.classList.add('active');
+        }
+      }
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return ref;
+}
+
 function TechStack() {
   return (
-    <section className={`${Styles.techStack}`}>
+    <section className={Styles.techStack}>
       <div className="container-70">
         <Design />
         <Development />
@@ -16,28 +36,15 @@ function TechStack() {
 export default TechStack;
 
 function Design() {
-  const ref = useRef();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (ref.current) {
-        if (window.innerHeight + 100 > ref.current.getBoundingClientRect().y) {
-          ref.current.classList.add('active');
-        } else {
-          ref.current.classList.remove('active');
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const ref = useRevealOnScroll();
 
   return (
-    <div ref={ref} className={`${Styles.row} mt-40 fadeonscroll`}>
+    <div ref={ref} className={`${Styles.row} mt-12 fadeonscroll`}>
       <div className={`${Styles.col} ${Styles.col40}`}>
-        <h2 className={Styles.header}>Design.</h2>
+        <div className={Styles.stickyHeader}>
+          <span className="winter-eyebrow mb-2">01 / Craft</span>
+          <h2 className={Styles.header}>Design.</h2>
+        </div>
       </div>
       <div className={`${Styles.col} ${Styles.col60}`}>
         <div className={Styles.headDescription}>
@@ -66,8 +73,8 @@ function Design() {
           <div className={Styles.content}>
             <h2>Branding</h2>
             <p>
-              We identify our brand by developing a logo, identity, , any
-              mockups, and souvenir projects.
+              We identify our brand by developing a logo, identity, mockups,
+              and souvenir projects.
             </p>
           </div>
           <div className={Styles.content}>
@@ -85,28 +92,15 @@ function Design() {
 }
 
 function Development() {
-  const ref = useRef();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (ref.current) {
-        if (window.innerHeight + 100 > ref.current.getBoundingClientRect().y) {
-          ref.current.classList.add('active');
-        } else {
-          ref.current.classList.remove('active');
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const ref = useRevealOnScroll();
 
   return (
-    <div ref={ref} className={`${Styles.row} mt-40 fadeonscroll sm:mt-4`}>
+    <div ref={ref} className={`${Styles.row} mt-28 fadeonscroll sm:mt-14`}>
       <div className={`${Styles.col} ${Styles.col40}`}>
-        <h2 className={Styles.header}>Develop.</h2>
+        <div className={Styles.stickyHeader}>
+          <span className="winter-eyebrow mb-2">02 / Engineering</span>
+          <h2 className={Styles.header}>Develop.</h2>
+        </div>
       </div>
       <div className={`${Styles.col} ${Styles.col60}`}>
         <div className={Styles.headDescription}>
@@ -154,27 +148,15 @@ function Development() {
 }
 
 function Code() {
-  const ref = useRef();
+  const ref = useRevealOnScroll();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (ref.current) {
-        if (window.innerHeight + 100 > ref.current.getBoundingClientRect().y) {
-          ref.current.classList.add('active');
-        } else {
-          ref.current.classList.remove('active');
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
   return (
-    <div ref={ref} className={`${Styles.row} mt-40 fadeonscroll sm:mt-4`}>
+    <div ref={ref} className={`${Styles.row} mt-28 fadeonscroll sm:mt-14`}>
       <div className={`${Styles.col} ${Styles.col40}`}>
-        <h2 className={Styles.header}>Code.</h2>
+        <div className={Styles.stickyHeader}>
+          <span className="winter-eyebrow mb-2">03 / Problem Solving</span>
+          <h2 className={Styles.header}>Code.</h2>
+        </div>
       </div>
       <div className={`${Styles.col} ${Styles.col60}`}>
         <div className={Styles.headDescription}>
@@ -185,7 +167,7 @@ function Code() {
         </div>
         <div className={Styles.contentContainer}>
           <div className={Styles.content}>
-            <h2>Competitve Coding</h2>
+            <h2>Competitive Coding</h2>
             <p>
               Competitive programming is a mind sport usually held over the
               Internet or a local network, involving participants trying to
@@ -199,7 +181,7 @@ function Code() {
               Data structure and Algorithm (DSA) is applied in all disciplines
               of software development. DSA is the building block of the software
               development process. It is one of the most important section for
-              placments.
+              placements.
             </p>
           </div>
         </div>

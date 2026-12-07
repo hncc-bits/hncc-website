@@ -35,19 +35,17 @@ function Navbar() {
       const height = navbar.offsetHeight;
 
       const currentScrollPos = window.pageYOffset;
-      if (currentScrollPos > height + 60) {
-        navbar.style.borderBottom = '1px solid rgba(255, 255, 255, 0.2)';
+      if (currentScrollPos > height + 24) {
+        navbar.style.borderBottom = '1px solid rgba(255, 255, 255, 0.1)';
+        navbar.style.backgroundColor = 'rgba(11, 18, 32, 0.9)';
       } else {
-        navbar.style.border = 'none';
+        navbar.style.borderBottom = '1px solid transparent';
+        navbar.style.backgroundColor = 'rgba(11, 18, 32, 0.72)';
       }
 
-      if (prevScroll < currentScrollPos) {
-        // navList.classList.add('fade-up');
-        // title.classList.add('fade-up');
-        navbar.style.borderBottom = '1px solid rgba(255, 255, 255, 0.2)';
-      } else {
-        navList.classList.remove('fade-up');
-        title.classList.remove('fade-up');
+      if (prevScroll >= currentScrollPos) {
+        if (navList) navList.classList.remove('fade-up');
+        if (title) title.classList.remove('fade-up');
       }
 
       prevScroll = currentScrollPos;
@@ -104,9 +102,7 @@ function Navbar() {
         >
           <Button
             style={{ border: 'none' }}
-            // className="bg-primary-light text-primary hover:text-primary-light"
-            /* For christams Theme */
-            className="bg-primary-light text-primary"
+            className="bg-glacier text-midnight font-semibold !px-6 !py-2.5 text-sm hover:text-midnight"
           >
             <span style={SpanStyle}>Join Us</span>
           </Button>

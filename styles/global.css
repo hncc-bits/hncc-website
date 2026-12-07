@@ -1,50 +1,130 @@
-@import url('https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100;0,200;0,300;0,400;1,100;1,200;1,300&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
 
-/* ./styles/globals.css */
+/* ./styles/global.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  /* Winter Color System */
+  --bg-midnight: #0b1220;
+  --bg-winter: #111c30;
+  --surface-frosted: #17263b;
+  --surface-elevated: #1c2d43;
+  --surface-glass: rgba(11, 18, 32, 0.78);
+
+  --accent-glacier: #9cceff;
+  --accent-glacier-dim: rgba(156, 206, 255, 0.14);
+  --accent-aurora: #72d9d0;
+  --accent-aurora-dim: rgba(114, 217, 208, 0.12);
+
+  --text-snow: #f5f8fc;
+  --text-mist: #aab8ca;
+  --text-muted: #7a8ca3;
+
+  --border-ice: rgba(255, 255, 255, 0.1);
+  --border-ice-strong: rgba(156, 206, 255, 0.32);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Motion */
+  --ease-winter: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 460ms;
+}
 
 * {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  color: #fff;
-  font-family: 'Overpass', sans-serif;
   scroll-behavior: smooth;
 }
 
+html {
+  background-color: var(--bg-midnight);
+  color: var(--text-snow);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 body {
-  background-color: #000;
+  background-color: var(--bg-midnight);
+  background-image: radial-gradient(
+    ellipse 85% 45% at 50% -8%,
+    rgba(156, 206, 255, 0.11),
+    rgba(17, 28, 48, 0.35) 48%,
+    transparent 75%
+  );
+  color: var(--text-snow);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--text-snow);
+  letter-spacing: -0.02em;
+}
+
+p {
+  color: var(--text-mist);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-glacier);
+  outline-offset: 3px;
 }
 
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: transparent;
-  -webkit-border-radius: 10px;
-  border-radius: 10px;
+  background-color: var(--bg-midnight);
 }
 
 ::-webkit-scrollbar-thumb {
-  -webkit-border-radius: 10px;
-  border-radius: 10px;
-  background: #6d6d6d;
+  border-radius: 9999px;
+  background: rgba(156, 206, 255, 0.25);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 206, 255, 0.45);
 }
 
 .scroll-lock {
   @apply relative h-full overflow-hidden;
 }
 
-a {
-  text-decoration: none;
+.container-70 {
+  width: min(76%, 1240px);
+  margin: 0 auto;
 }
 
-.container-70 {
-  width: 70%;
-  margin: 0 auto;
+@media screen and (max-width: 1024px) {
+  .container-70 {
+    width: 86%;
+  }
+}
+
+@media screen and (max-width: 450px) {
+  .container-70 {
+    width: 90%;
+  }
 }
 
 .flex-2 {
@@ -54,25 +134,39 @@ a {
   flex: 0.25;
 }
 
+/* Technical eyebrow label */
+.winter-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-aurora);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.winter-eyebrow::before {
+  content: '//';
+  opacity: 0.75;
+}
+
+/* Restrained scroll reveal */
 .fadeonscroll {
-  transform: translateY(200px);
-  transform-origin: 50% 100%;
+  transform: translateY(24px);
   opacity: 0;
-  transition: all 1s;
+  transition: transform var(--duration-slow) var(--ease-winter),
+    opacity var(--duration-slow) var(--ease-winter);
 }
 
 .fadeonscroll-h {
-  transform: translateX(-100%);
-  transform-origin: 50% 100%;
+  transform: translateX(-24px);
   opacity: 0;
-  transition: all 1s;
+  transition: transform var(--duration-slow) var(--ease-winter),
+    opacity var(--duration-slow) var(--ease-winter);
 }
 
-.fadeonscroll-h.active {
-  transform: none;
-  opacity: 1;
-}
-
+.fadeonscroll-h.active,
 .fadeonscroll.active {
   transform: none;
   opacity: 1;
@@ -80,19 +174,7 @@ a {
 
 @screen md {
   .fadeonscroll {
-    transform: translateY(100px);
-    transition: all 0.8s;
-  }
-
-  .fadeonscroll-h {
-    transition: all 0.8s;
-  }
-}
-
-@screen xs {
-  .container-70 {
-    width: 85%;
-    margin: 0 auto;
+    transform: translateY(16px);
   }
 }
 
@@ -101,18 +183,20 @@ a {
 }
 
 /* for navbar transition */
-
 .fade-up {
   opacity: 0;
   visibility: hidden;
 }
 
-.cursor {
-  background: rgb(51, 121, 238);
-  /* For christmas theme */
-  background: rgb(255, 237, 121);
-  transform: translate(-50%, -50%);
-  @apply h-[10px] w-[10px] fixed top-0 left-0 z-[9999999] pointer-events-none rounded-2xl;
-  transition: all 0.15s ease;
-  @apply md:hidden;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+
+  .fadeonscroll,
+  .fadeonscroll-h {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
 }

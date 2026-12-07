@@ -1,18 +1,23 @@
 .navbarWrapper {
   @apply h-screen w-screen;
   z-index: 200;
-  background-color: rgb(10, 10, 10);
+  background-color: var(--bg-winter);
+  background-image: radial-gradient(
+    ellipse 80% 50% at 50% 0%,
+    rgba(156, 206, 255, 0.1),
+    transparent 70%
+  );
   top: 0%;
   left: 0%;
   position: fixed;
   transform: translateX(-100%);
-  transition: transform 0.3s ease-out;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .navbar {
-  @apply flex justify-between items-center relative py-2 px-8;
+  @apply flex justify-between items-center relative py-3 px-8;
   @apply sm:px-6;
-  @apply xs:px-3;
+  @apply xs:px-4;
 }
 
 .navbar::after {
@@ -22,7 +27,7 @@
   left: 0;
   width: 100%;
   height: 1px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid var(--border-ice);
 }
 
 .active {
@@ -30,29 +35,26 @@
 }
 
 .navItems {
-  @apply grid gap-6 p-8 justify-center justify-items-center;
+  @apply grid gap-5 p-8 justify-center justify-items-center mt-4;
   @apply sm:px-6;
-  @apply xs:px-3 xs:gap-4;
+  @apply xs:px-4 xs:gap-4;
 }
 
 .navLink {
-  @apply text-2xl;
-  transition: all 300ms ease-in-out;
+  @apply text-2xl font-medium py-1.5 px-4 rounded-lg;
+  font-family: var(--font-display);
+  color: var(--text-snow);
+  transition: color 180ms ease, background-color 180ms ease;
   @apply xs:text-xl;
 }
 
 .navLink:hover {
-  @apply text-blue;
-  /* For Christmas Theme */
-  @apply text-golden;
-}
-
-.navLink:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+  color: var(--accent-glacier);
+  background-color: rgba(156, 206, 255, 0.08);
 }
 
 .closeIcon {
   display: inline-block;
   margin-left: auto;
+  color: var(--text-snow);
 }

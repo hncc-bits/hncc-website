@@ -1,49 +1,48 @@
 .video {
-  @apply relative;
-  height: 90vh;
-  @apply sm:h-auto;
-  /* For christmas theme */
-  /* background: url('../../assets/christmas_theme/background3.png'); */
-  background-size: cover;
-}
-
-.GRADIENT {
-  background-image: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 1),
-    rgba(255, 255, 255, 0) 90%
-  );
+  @apply relative flex items-center justify-center overflow-hidden;
+  min-height: calc(100vh - 76px);
+  background: radial-gradient(
+      ellipse 70% 55% at 50% 35%,
+      rgba(156, 206, 255, 0.09),
+      transparent 70%
+    ),
+    var(--bg-midnight);
+  @apply sm:min-h-[76vh] sm:py-16;
 }
 
 .designVideoContainer {
-  position: relative;
+  position: absolute;
+  inset: 0;
   opacity: 0;
-  transition: all 400ms ease-in-out;
+  transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1);
   height: 100%;
   overflow: hidden;
-  /* For christmas theme */
-  /* background: linear-gradient(90.28deg, #ffed79 1.18%, #ffa776 98.69%); */
-  background-clip: text;
-  color: transparent;
+  pointer-events: none;
 }
 
 .designVideoContainer > video {
   height: 100%;
   object-fit: cover;
-  object-position: top;
+  object-position: center;
   @apply absolute top-0 left-0 right-0 bottom-0;
 }
 
 .designVideoContainer::before {
   content: '';
   z-index: 2;
-  opacity: 0.45;
   width: 100%;
   position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  background: linear-gradient(#00ccff, #d400d4);
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 18, 32, 0.72),
+    rgba(17, 28, 48, 0.62) 50%,
+    rgba(11, 18, 32, 0.92)
+  );
+}
+
+.heroOverlay {
+  @apply relative z-[55] w-full py-12;
 }
 
 @keyframes moveMask {
@@ -58,31 +57,36 @@
 }
 
 .content {
-  @apply absolute w-full left-1/2 flex justify-center items-center flex-wrap;
-  transform: translate(-50%, -50%);
-  top: 40%;
-  left: 50%;
-  z-index: 55;
-  @apply md:justify-center md:w-full;
-  @apply sm:static sm:transform-none sm:my-10 sm:px-3 sm:justify-start;
+  @apply w-full flex justify-center items-center flex-wrap gap-x-8 gap-y-4;
+  @apply sm:justify-start sm:gap-x-5 sm:gap-y-2;
 }
 
 .content > h1 {
-  @apply my-8 mx-4 text-7xl z-30 font-extrabold relative;
-  @apply md:text-5xl;
-  @apply sm:my-4;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6.5vw, 5.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text-snow);
+  cursor: default;
+  @apply relative py-1;
+  transition: color 200ms ease;
+}
+
+.content > h1:hover {
+  color: var(--accent-glacier);
 }
 
 .content > h1::before,
 .content > h1::after {
   content: '';
   position: absolute;
-  bottom: -11px;
-  left: 0%;
+  bottom: -6px;
+  left: 0;
   width: 100%;
-  background: #fff;
-  height: 11px;
-  opacity: 0.2;
+  background: var(--accent-glacier);
+  height: 9px;
+  opacity: 0.22;
 }
 
 .content > h1:nth-of-type(1)::before,
@@ -105,9 +109,9 @@
 
 .content > h1::after {
   width: 0;
-  opacity: 1;
-  transition: all 0.6s;
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  opacity: 0.95;
+  background: linear-gradient(90deg, var(--accent-glacier), var(--accent-aurora));
+  transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .content > h1:hover::before,
@@ -117,4 +121,11 @@
 
 .content > h1:hover::after {
   width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content > h1:hover::before,
+  .content > h1:hover::after {
+    animation: none;
+  }
 }

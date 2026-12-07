@@ -1,7 +1,12 @@
 .rippleButton {
-  @apply text-lg inline-block overflow-hidden relative rounded-full px-10 py-[13px] cursor-pointer;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transition: border-color 0.4s;
+  @apply text-base font-medium inline-flex items-center justify-center overflow-hidden relative rounded-full px-8 py-3 cursor-pointer;
+  border: 1px solid var(--border-ice);
+  background-color: rgba(23, 38, 59, 0.55);
+  color: var(--text-snow);
+  transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .rippleButton::before {
@@ -13,33 +18,33 @@
   width: 0;
   height: 0;
   border-radius: 50%;
-  background: rgb(51, 121, 238);
   background: radial-gradient(
     circle,
-    rgba(51, 121, 238, 1) 0%,
-    rgba(36, 172, 255, 1) 100%
+    rgba(156, 206, 255, 0.95) 0%,
+    rgba(114, 217, 208, 0.9) 100%
   );
-  /* For Christmas Theme */
-  background: #ffed79;
-  background: radial-gradient(circle, #ffa776 0%, #ffed79, 100%);
-  transition: width 0.5s, height 0.5s;
+  transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .rippleButton:hover {
-  border-color: transparent;
+  border-color: var(--accent-glacier);
+  color: var(--bg-midnight);
 }
-/* Below span tag styling is For christmas Theme */
-/* .rippleButton:hover > span {
-  transition: 150ms;
-  @apply text-primary;
-} */
 
 .rippleButton:hover::before {
-  height: 400px;
-  width: 400px;
+  height: 420px;
+  width: 420px;
 }
 
 .rippleButton > span {
   z-index: 1;
   position: relative;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rippleButton::before {
+    transition: none;
+  }
 }

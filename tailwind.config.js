@@ -4,17 +4,39 @@ module.exports = {
   theme: {
     extend: {},
     colors: {
-      primary :{
-        DEFAULT: "#000",
-        light: "#ffffff",
+      midnight: {
+        DEFAULT: '#0B1220',
+        deep: '#111C30',
+      },
+      frosted: {
+        DEFAULT: '#17263B',
+        elevated: '#1C2D43',
+      },
+      glacier: {
+        DEFAULT: '#9CCEFF',
+      },
+      aurora: {
+        DEFAULT: '#72D9D0',
+      },
+      snow: {
+        DEFAULT: '#F5F8FC',
+        mist: '#AAB8CA',
+        muted: '#7A8CA3',
+      },
+      ice: {
+        DEFAULT: 'rgba(255, 255, 255, 0.1)',
+      },
+      primary: {
+        DEFAULT: '#0B1220',
+        light: '#F5F8FC',
       },
       blue: {
-        DEFAULT: "#24ACFF",
-        light: "#98e8fc",
+        DEFAULT: '#9CCEFF',
+        light: '#72D9D0',
       },
       golden: {
-        DEFAULT: "#FFED79",
-        light: "#FFA776",
+        DEFAULT: '#9CCEFF',
+        light: '#72D9D0',
       },
     },
 		screens: {

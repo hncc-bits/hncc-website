@@ -1,8 +1,10 @@
 .section {
-  @apply my-16 py-16 w-3/4 mx-auto;
-  @apply lg:w-4/5 lg:my-12 lg:py-8;
-  @apply md:my-8 md:mt-4 md:py-6;
-  @apply sm:pt-0 sm:w-[85%] sm:mb-0 sm:h-full;
+  @apply my-16 py-14;
+  width: min(76%, 1240px);
+  margin-left: auto;
+  margin-right: auto;
+  @apply lg:w-[86%] lg:my-12 lg:py-8;
+  @apply sm:pt-4 sm:w-[90%] sm:mb-0;
 }
 
 .section::-webkit-scrollbar {
@@ -10,20 +12,23 @@
 }
 
 .container {
-  @apply grid grid-cols-2 auto-rows-[320px] gap-3;
-  @apply xl:auto-rows-[250px];
+  @apply grid grid-cols-2 auto-rows-[320px] gap-4;
+  @apply xl:auto-rows-[260px];
   @apply sm:grid-cols-1;
-  @apply xs:auto-rows-[180px];
+  @apply xs:auto-rows-[200px];
 }
 
 .wrapper {
-  /* position: sticky; */
-  /* top: calc(300px); */
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-ice);
+  background-color: var(--surface-frosted);
 }
 
 .wrapper .imgBoxWrapper {
   @apply w-full h-full relative opacity-0;
   @apply sm:!opacity-100;
+  transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media screen(sm) {
@@ -37,25 +42,43 @@
 }
 
 .imgBoxWrapper .image img {
-  @apply w-full h-full object-cover object-center cursor-pointer;
-  transition: 0.5s ease-in-out;
+  @apply w-full h-full object-cover object-center;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .imgBoxWrapper:hover .image img {
-  @apply scale-125;
+  transform: scale(1.04);
 }
 
 .imgBoxWrapper .text {
-  transform: translate(-50%, -50%) scale(0);
-  transition: all 0.3s ease-in-out;
-  background-color: rgba(0, 0, 0, 0.45);
-  -webkit-backdrop-filter: blur(5px) saturate(1.8);
-  backdrop-filter: blur(5px) saturate(1.8);
-  @apply opacity-0 absolute top-1/2 left-1/2 text-[#fff] z-[4] w-full p-5 text-center text-2xl pointer-events-none;
-  @apply sm:py-3 sm:px-4 sm:text-base;
+  transform: translateY(8px);
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(
+    to top,
+    rgba(11, 18, 32, 0.92),
+    rgba(11, 18, 32, 0.72) 70%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--text-snow);
+  font-family: var(--font-display);
+  @apply opacity-0 absolute bottom-0 left-0 right-0 z-[4] px-5 py-4 text-left text-lg font-medium pointer-events-none;
+  @apply sm:py-3 sm:px-4 sm:text-base sm:opacity-100 sm:transform-none;
 }
 
 .imgBoxWrapper:hover .text {
-  transform: translate(-50%, -50%) scale(1);
+  transform: translateY(0);
   @apply opacity-100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imgBoxWrapper .image img,
+  .imgBoxWrapper .text {
+    transition: none;
+  }
+  .imgBoxWrapper:hover .image img {
+    transform: none;
+  }
 }

@@ -1,38 +1,70 @@
 .navbar {
-  @apply sticky top-0 left-0 right-0 w-full py-2 px-20 flex justify-between items-center overflow-hidden z-[100];
+  @apply sticky top-0 left-0 right-0 w-full py-3 px-20 flex justify-between items-center overflow-hidden z-[100];
   @apply 2xl:px-10;
   @apply xl:px-8;
   @apply sm:px-6;
-  @apply xs:px-3;
-  background-color: rgba(24, 30, 35, 0.45);
-  backdrop-filter: blur(8px);
+  @apply xs:px-4;
+  background-color: rgba(11, 18, 32, 0.78);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .navTitle {
-  transition: all 400ms ease-in-out;
-  @apply ml-6 text-xl xl:hidden;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-snow);
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  @apply ml-4 text-lg xl:hidden;
 }
 
 .navbarList {
-  @apply flex gap-12 justify-evenly items-center text-primary-light;
-  transition: all 300ms ease-in-out;
-  @apply 2xl:gap-10;
+  @apply flex gap-8 justify-evenly items-center;
+  color: var(--text-mist);
+  transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  @apply 2xl:gap-6;
   @apply xl:gap-4;
   @apply lg:hidden;
 }
 
 .navbarList > .navLink {
-  @apply font-semibold text-base xl:mx-5;
-  transition: all 300ms ease-in-out;
+  @apply font-medium text-sm tracking-wide py-2 px-1 relative;
+  color: var(--text-mist);
+  transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
   width: fit-content;
 }
-.navbarList > .navLink:hover {
-  @apply text-blue font-medium;
 
-  /* For christmas theme */
-  @apply text-golden font-medium;
+.navbarList > .navLink::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--accent-glacier);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbarList > .navLink:hover {
+  color: var(--text-snow);
+}
+
+.navbarList > .navLink:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .humburgerMenu {
-  @apply cursor-pointer hidden lg:block;
+  @apply cursor-pointer hidden lg:flex items-center justify-center p-2 rounded-lg;
+  color: var(--text-snow);
+  transition: background-color 180ms ease;
+}
+
+.humburgerMenu:hover {
+  background-color: rgba(156, 206, 255, 0.1);
 }

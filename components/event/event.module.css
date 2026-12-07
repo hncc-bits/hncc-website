@@ -1,108 +1,106 @@
 .event {
-  @apply my-24 mb-8 sm:my-12;
+  @apply my-20 mb-8 sm:my-12;
 }
+
 .cardContainer {
-  @apply grid gap-16 my-12 sm:my-6;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  @apply grid gap-8 my-10 sm:my-6;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
 }
 
 .card {
-  max-width: 35ch;
-  padding: clamp(1.5rem, 20vh, 10rem) 0 0;
+  padding: clamp(7rem, 16vh, 10rem) 0 0;
   background-size: cover;
   background-position: center;
-  color: white;
-  box-shadow: 0 1em 2em rgb(0 0 0 / 0.2);
-  transition: transform ease 250ms;
-  border-radius: 0.5rem;
+  color: var(--text-snow);
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 0 5px 1px hsl(203, 100%, 57%);
-  /* For Christmas Theme */
-  box-shadow: 0 0 5px 1px #ffed79;
+  border: 1px solid var(--border-ice);
+  background-color: var(--surface-frosted);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card:hover {
-  transform: scale(1.05);
+  transform: translateY(-4px);
+  border-color: var(--border-ice-strong);
+  box-shadow: 0 14px 30px rgba(11, 18, 32, 0.55);
 }
 
 .cardBody {
   padding: 1.5rem;
   background: linear-gradient(
-    rgb(0 0 0 / 0),
-    rgb(0 0 0 / 0.65) 15%,
-    rgb(0 0 0 / 1)
+    to bottom,
+    rgba(11, 18, 32, 0.15),
+    rgba(11, 18, 32, 0.88) 28%,
+    rgba(11, 18, 32, 0.98)
   );
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
 
 .cardBody p {
-  color: hsl(0deg 50% 100% / 0.8);
-  margin-bottom: 1.25em;
-  text-overflow: ellipsis;
+  color: var(--text-mist);
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  white-space: nowrap;
 }
 
-@media (hover: hover), (prefers-reduced-motion: no-preference) {
-  .cardBody {
-    transform: translateY(60%);
-    transition: transform 500ms ease;
-  }
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-snow);
+  position: relative;
+  width: fit-content;
+  margin-bottom: 0.75rem;
+}
 
-  .card:hover .cardBody {
-    transform: translateY(0);
-    transition-delay: 500ms;
-  }
+.cardTitle::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 36px;
+  background: linear-gradient(90deg, var(--accent-glacier), var(--accent-aurora));
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-  .cardBody > *:not(.cardTitle) {
-    opacity: 0;
-    transition: opacity 1200ms linear, background 0.2s ease;
-  }
-
-  .card:hover .cardBody > *:not(.cardTitle) {
-    opacity: 1;
-  }
-
-  .cardTitle::after {
-    content: '';
-    position: absolute;
-    left: -1.5rem;
-    top: 100%;
-    height: 3px;
-    width: calc(100% + 2.5rem);
-    background: hsl(203, 100%, 57%);
-    /* For Christmas Theme */
-    background: #ffed79;
-    transform: scaleX(0);
-    transition: transform 200ms ease;
-    transform-origin: left;
-  }
-
-  .card:hover .cardTitle::after {
-    transition: transform 500ms ease;
-    transform: scaleX(1);
-  }
+.card:hover .cardTitle::after {
+  width: 100%;
 }
 
 .button {
   cursor: pointer;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   display: inline-block;
   text-decoration: none;
-  color: black;
-  /* For Christmas Theme */
-  background: #ffed79;
-  background: hsl(203, 100%, 57%);
-  padding: 0.5em 1.25em;
-  border-radius: 0.25rem;
+  color: var(--bg-midnight);
+  background: var(--accent-glacier);
+  padding: 0.55em 1.25em;
+  border-radius: 9999px;
+  transition: background-color 180ms ease, transform 180ms ease;
 }
 
 .button:hover {
-  background: white;
+  background: var(--text-snow);
 }
-.cardTitle {
-  position: relative;
-  width: max-content;
-  @apply mb-8;
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cardTitle::after {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
 }

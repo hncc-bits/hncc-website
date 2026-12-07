@@ -27,11 +27,17 @@ function Alumni() {
         />
       </Head>
       <section className="mt-16 mb-12 container-70">
-        <div className="my-16 w-full text-center">
-          <BottomGlitter text="Our Notable Alumni ✨" />
-          <h3 className="text-lg mt-8">
+        <div className="my-12 w-full text-center">
+          <span className="winter-eyebrow mb-3">Legacy & Mentors</span>
+          <div>
+            <BottomGlitter text="Our Notable Alumni ✨" />
+          </div>
+          <h3 className="text-lg text-snow-mist mt-6 max-w-2xl mx-auto">
             Nobody is bothered about an institution more than its alumni.
-            <br />- N.R. Narayan Murthy
+            <br />
+            <span className="text-sm font-mono text-glacier mt-2 inline-block">
+              — N.R. Narayan Murthy
+            </span>
           </h3>
         </div>
         <h2 className={Styles.postHead}>Batch 2K16 (Founding Members)</h2>

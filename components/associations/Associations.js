@@ -6,8 +6,11 @@ import BottomGlitter from '../StyledText/BottomGlitter';
 function Associations() {
   return (
     <section className="container-70">
-      <div className="my-12 mb-16 sm:my-6 sm:mb-10">
-        <BottomGlitter text="Our Associations" />
+      <div className="my-12 mb-14 sm:my-6 sm:mb-10">
+        <span className="winter-eyebrow mb-3">Campus Chapters</span>
+        <div>
+          <BottomGlitter text="Our Associations" />
+        </div>
       </div>
       <div className={Styles.associationContainer}>
         <div className={Styles.associationMenuContainer}>
@@ -154,6 +157,7 @@ function Content({ id = '', className = '', children }) {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
 
     return () => window.removeEventListener('scroll', handleScroll);

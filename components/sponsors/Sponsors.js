@@ -17,14 +17,18 @@ function Sponsors() {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <section ref={ref} className="container-70 my-16 py-16 fadeonscroll">
-      <BottomGlitter text="Our Sponsors" />
+    <section ref={ref} className="container-70 my-16 py-12 fadeonscroll">
+      <span className="winter-eyebrow mb-3">Backed By</span>
+      <div>
+        <BottomGlitter text="Our Sponsors" />
+      </div>
       <div className={Styles.sponsorsContainer}>
         {SponsorsData.map((src) => (
           <div className={Styles.images} key={src}>

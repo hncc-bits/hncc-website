@@ -17,7 +17,7 @@ function About() {
           content="HTML, CSS, JavaScript, ReactJS, NextJS, TailwindCSS, HnCC, About HnCC, Hackathon & Coding Club, BIT Sindri, Dhanbad"
         />
       </Head>
-      <section className="container-70 pt-28 md:pt-16 sm:pt-12">
+      <section className="container-70 pt-24 md:pt-16 sm:pt-12">
         <div className="hidden">
           <p className="px-6">
             It has been indeed a pleasure to be the professor In-Charge of the
@@ -43,10 +43,13 @@ function About() {
           <h2 className="text-xl mt-6 mb-3 px-10">- Dinesh Prabhakar</h2>
           <h4 className="pl-12">Prof. In-Charge, Information Technology</h4>
         </div>
-        <div className="mt-12 mb-6 sm:mt-8 sm:mb-4">
-          <BottomGlitter text="About HnCC" />
+        <div className="mt-8 mb-6 sm:mt-6 sm:mb-4">
+          <span className="winter-eyebrow mb-3">Who We Are</span>
+          <div>
+            <BottomGlitter text="About HnCC" />
+          </div>
           <div className="mt-6">
-            <p className="text-lg">
+            <p className="text-lg text-snow-mist leading-relaxed max-w-[68ch] sm:text-base">
               Hackathon and Coding Club (HnCC) is the official coding and
               development club of BIT Sindri. It was started with an initial
               motto to inculcate and improve collaborative coding culture in
@@ -55,15 +58,18 @@ function About() {
             </p>
           </div>
         </div>
-        <div className="mt-20 mb-6 sm:mt-8 sm:mb-4">
-          <BottomGlitter text="Our Activities" />
+        <div className="mt-16 mb-6 pt-12 border-t border-ice sm:mt-10 sm:pt-8 sm:mb-4">
+          <span className="winter-eyebrow mb-3">What We Do</span>
+          <div>
+            <BottomGlitter text="Our Activities" />
+          </div>
           <div className="mt-6">
-            <p className="text-lg">
+            <p className="text-lg text-snow-mist leading-relaxed max-w-[68ch] sm:text-base">
               We organize a national level hackathon, Hackatron every year. The
               first version of this hackathon was held in 16th-17th November
               2019. Checkout more at{' '}
               <a
-                className="text-blue"
+                className="text-glacier underline decoration-ice hover:decoration-glacier"
                 href="https://www.hackatron.hnccbits.com"
               >
                 hackatron.hnccbits.com
@@ -77,7 +83,10 @@ function About() {
               our GitHub account at GitHub <br /> We manage the official
               CodeChef Chapter of BIT Sindri, Dhanbad. See more about our coding
               culture at our official site{' '}
-              <a className="text-blue" href="https://www.contest.hnccbits.com">
+              <a
+                className="text-glacier underline decoration-ice hover:decoration-glacier"
+                href="https://www.contest.hnccbits.com"
+              >
                 contest.hnccbits.com
               </a>{' '}
             </p>

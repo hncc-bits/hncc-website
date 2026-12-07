@@ -77,8 +77,13 @@ function Events() {
       </Head>
       <div>
         <div className="text-center mt-10 mb-8 sm:my-8">
-          <div className="flex flex-col justify-between h-[calc(100vh-100px-3rem)] items-center sm:h-[calc(90vh-100px-1rem)]">
+          <div className="flex flex-col justify-center gap-6 h-[calc(100vh-100px-3rem)] items-center sm:h-[calc(80vh-100px)]">
+            <span className="winter-eyebrow">Calendar & Flagships</span>
             <BottomGlitter text="Our Events" />
+            <p className="max-w-lg text-base text-snow-mist px-4">
+              From national-level hackathons to monthly coding contests and
+              open-source workshops.
+            </p>
             <AnimatedScrollButton
               onClick={() =>
                 document.getElementById('scrolled-to').scrollIntoView()
@@ -122,13 +127,13 @@ function EventBox({ title, description, src, link, id }) {
 
       <div className={styles.banner}>
         <div
-          className="relative w-full h-full"
+          className="relative w-full h-full rounded-2xl overflow-hidden border border-ice"
           style={{ clipPath: `url(#${id})` }}
         >
           <div className="absolute top-0 left-0 right-0 bottom-0 z-10 lg:static">
             <img
               src={src}
-              alt="abc"
+              alt={title}
               className="h-full w-full object-cover object-top"
             />
           </div>
@@ -137,8 +142,8 @@ function EventBox({ title, description, src, link, id }) {
 
       <div className={styles.contentWrapper}>
         <div className={styles.content}>
-          <h2 className="text-5xl font-bold sm:text-3xl">{title}</h2>
-          <p className="text-xl leading-normal sm:text-lg sm:font-light">
+          <h2 className="text-4xl font-bold text-snow sm:text-3xl">{title}</h2>
+          <p className="text-lg leading-relaxed text-snow-mist sm:text-base">
             {description}
           </p>
           <a

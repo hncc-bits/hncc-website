@@ -1,47 +1,38 @@
 .heading {
   position: relative;
-  overflow: hidden;
   display: inline-block;
-  padding: 0 0.5rem 0 0.5rem;
-  border-radius: 1px;
-  @apply sm:p-0;
+  padding-bottom: 0.65rem;
 }
 
 .headingText {
-  @apply text-7xl text-primary-light font-semibold leading-none sm:text-6xl xs:text-5xl;
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 4.5vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--text-snow);
 }
 
-.heading > span {
+.heading > span:nth-of-type(1) {
   position: absolute;
   bottom: 0;
   left: 0;
-  background: linear-gradient(to right, transparent, #24acff);
-  /* For christmas theme */
-  background: linear-gradient(to right, transparent, rgb(255, 237, 121));
-  height: 3px;
+  height: 2px;
+  width: 72px;
+  background: linear-gradient(90deg, var(--accent-glacier), var(--accent-aurora));
+  border-radius: 9999px;
+  transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.heading > span:nth-of-type(2) {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 1px;
   width: 100%;
-  animation: animate 2s linear infinite;
-  opacity: 0.2;
-  border-top-right-radius: 1px;
-  border-bottom-right-radius: 1px;
-  transition: all 400ms ease-in-out;
+  background: var(--border-ice);
 }
 
-.heading > span:nth-child(2) {
-  left: -100%;
-  transition: all 400ms ease-in-out;
-  animation: animate 2s linear infinite;
-  animation-delay: 2s;
-}
-
-.heading:hover > span {
-  opacity: 1;
-}
-@keyframes animate {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
+.heading:hover > span:nth-of-type(1) {
+  width: 120px;
 }

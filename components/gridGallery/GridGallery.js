@@ -40,8 +40,11 @@ function GridGallery() {
 
   return (
     <section className={styles.section}>
-      <div className="mt-2 mb-16">
-        <BottomGlitter text="Glimpses" />
+      <div className="mt-2 mb-12">
+        <span className="winter-eyebrow mb-3">Community Moments</span>
+        <div>
+          <BottomGlitter text="Glimpses" />
+        </div>
       </div>
       <div className={styles.container}>
         {GalleryImages.map((item) => {

@@ -1,10 +1,10 @@
 import { FaFacebook, FaInstagram, FaGithub, FaLinkedin } from 'react-icons/fa';
 import Styles from './SocialsBar.module.css';
 
-const ICON_SIZE = 36;
+const ICON_SIZE = 20;
 function SocialsBar() {
   return (
-    <section className={Styles.socialsBar}>
+    <aside className={Styles.socialsBar} aria-label="Social links">
       <a
         href="https://www.facebook.com/hnccbits/"
         target="_blank"
@@ -29,7 +29,7 @@ function SocialsBar() {
       >
         <FaLinkedin className={Styles.socialsBarIcons} size={ICON_SIZE} />
       </a>
-    </section>
+    </aside>
   );
 }
 

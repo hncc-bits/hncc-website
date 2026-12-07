@@ -8,6 +8,7 @@ import Screen from '../components/screen/Screen';
 import Sponsors from '../components/sponsors/Sponsors';
 import TechStack from '../components/techStack/TechStack';
 import Video from '../components/video/Video';
+import { WinterDivider } from '../components/winter/WinterAccents';
 
 export default function Home() {
   return (
@@ -27,7 +28,9 @@ export default function Home() {
       <Video />
       <HomeAbout />
       <TechStack />
+      <WinterDivider />
       <GridGallery />
+      <WinterDivider />
       <Sponsors />
       <Associations />
     </Screen>
