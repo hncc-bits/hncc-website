@@ -16,6 +16,15 @@ module.exports = {
         DEFAULT: "#FFED79",
         light: "#FFA776",
       },
+       winter: {
+        bg: "#000000",
+        surface: "#0a1628",
+        ice: "#7dd3fc",
+        frost: "#bae6fd",
+        glacier: "#38bdf8",
+        mist: "#e0f2fe",
+      },
+
     },
 		screens: {
       'm2xl': { min: '1500px' },

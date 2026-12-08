@@ -32,9 +32,9 @@
   width: 50%;
   background: linear-gradient(#00ccff, #98e8fc);
   /* For christmas theme */
-  background: linear-gradient(rgb(255, 237, 121), rgb(253, 244, 186));
+  background: linear-gradient(#38bdf8, #e0f2fe);
   animation: animate 4s linear infinite;
-  opacity: 0.25;
+  opacity: 0.45;
   transition: all 400ms ease-in-out;
 }
 

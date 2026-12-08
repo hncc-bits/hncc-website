@@ -1,19 +1,14 @@
 .card {
   @apply p-4 relative flex flex-col justify-center items-center overflow-hidden rounded-2xl;
   min-height: 350px;
-  background: rgb(0, 204, 255);
-  /* For christmas theme */
-  background: rgb(255, 237, 121);
+  background: rgb(56, 189, 248);
+
   background: linear-gradient(
     45deg,
-    rgba(255, 237, 121, 0.44861694677871145) 0%,
-    rgba(253, 244, 186, 0.4) 100%
+    rgba(56, 189, 248, 0.25) 0%,
+    rgba(186, 230, 253, 0.2) 100%
   );
-  /*background: linear-gradient(
-    45deg,
-    rgba(0, 204, 255, 0.44861694677871145) 0%,
-    rgba(152, 232, 252, 0.4) 100%
-  );*/
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.08);
   transition: all 300ms ease-in-out;
 }
 
@@ -24,28 +19,41 @@
 
 .cardContainer .card:hover {
   @apply scale-[1.06] opacity-100;
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.22),
+    0 0 48px rgba(125, 211, 252, 0.12);
 }
 
 .card::before {
   @apply absolute w-32;
   content: '';
-  background: linear-gradient(#00ccff, #98e8fc);
-  /* For christmas theme */
-  background: linear-gradient(#ffed79, #ffa776);
+  background: linear-gradient(#38bdf8, #e0f2fe);
   animation: animate 4s linear infinite;
   height: 140%;
   opacity: 0;
+  transition: opacity 300ms ease-in-out, background 300ms ease-in-out;
 }
 
 .card:hover::before {
-  opacity: 1;
+  opacity: 0.75;
+  background: linear-gradient(135deg, #bae6fd, #38bdf8, #0ea5e9, #7dd3fc);
 }
 
 .card::after {
   @apply absolute rounded-2xl;
   content: '';
   inset: 4px;
-  background-color: #000;
+  background-color: #061021;
+  transition: background-image 350ms ease-in-out;
+}
+
+.card:hover::after {
+  background-color: #061021;
+  background-image: radial-gradient(
+    circle at 50% 25%,
+    rgba(56, 189, 248, 0.13) 0%,
+    rgba(14, 165, 233, 0.06) 50%,
+    #061021 100%
+  );
 }
 
 .socials {
@@ -53,9 +61,7 @@
 }
 
 .socials > a:hover > svg {
-  fill: #51bcff;
-  /* For Christmas theme */
-  fill: rgb(255, 237, 121);
+  fill: #7dd3fc;
 }
 
 .postHead {

@@ -4,10 +4,11 @@ import { HiMenuAlt4 } from 'react-icons/hi';
 import Link from 'next/link';
 import styles from './Navbar.module.css';
 // ✅ Fixed: use logo directly with <img> instead of next/image for Netlify
+import christmasLogo from '../../assets/christmas_theme/christmas-theme-logo.png';
 import Button from '../button/Button';
 import Sidebar from './Sidebar';
 
-const Logo = '/hncc-logo.png';
+const Logo = christmasLogo.src;
 
 const SpanStyle = {
   zIndex: 1,
@@ -36,15 +37,15 @@ function Navbar() {
 
       const currentScrollPos = window.pageYOffset;
       if (currentScrollPos > height + 60) {
-        navbar.style.borderBottom = '1px solid rgba(255, 255, 255, 0.2)';
+        navbar.style.borderBottom = '1px solid rgba(186, 230, 253, 0.22)';
       } else {
-        navbar.style.border = 'none';
+        navbar.style.borderBottom = '1px solid rgba(186, 230, 253, 0.08)';
       }
 
       if (prevScroll < currentScrollPos) {
         // navList.classList.add('fade-up');
         // title.classList.add('fade-up');
-        navbar.style.borderBottom = '1px solid rgba(255, 255, 255, 0.2)';
+        navbar.style.borderBottom = '1px solid rgba(186, 230, 253, 0.22)';
       } else {
         navList.classList.remove('fade-up');
         title.classList.remove('fade-up');
@@ -104,9 +105,7 @@ function Navbar() {
         >
           <Button
             style={{ border: 'none' }}
-            // className="bg-primary-light text-primary hover:text-primary-light"
-            /* For christams Theme */
-            className="bg-primary-light text-primary"
+            className="bg-primary-light text-primary hover:text-primary-light"
           >
             <span style={SpanStyle}>Join Us</span>
           </Button>

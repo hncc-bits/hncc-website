@@ -1,10 +1,44 @@
 .video {
   @apply relative;
   height: 90vh;
-  @apply sm:h-auto;
-  /* For christmas theme */
-  /* background: url('../../assets/christmas_theme/background3.png'); */
+  @apply sm:h-auto sm:pt-12 sm:pb-52;
+  background-color: #04131f;
+  background-image: url('../../assets/christmas_theme/background3.png');
   background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.video::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 15, 28, 0.25) 0%,
+    transparent 55%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+}
+
+@media screen and (max-width: 600px) {
+  .video {
+    min-height: 76vh;
+    background-size: 165% auto;
+    background-position: 78% bottom;
+  }
+
+  .video::before {
+    background: linear-gradient(
+      180deg,
+      rgba(4, 19, 31, 0.9) 0%,
+      rgba(4, 19, 31, 0.5) 58%,
+      rgba(0, 0, 0, 0.35) 100%
+    );
+  }
 }
 
 .GRADIENT {
@@ -21,8 +55,6 @@
   transition: all 400ms ease-in-out;
   height: 100%;
   overflow: hidden;
-  /* For christmas theme */
-  /* background: linear-gradient(90.28deg, #ffed79 1.18%, #ffa776 98.69%); */
   background-clip: text;
   color: transparent;
 }
@@ -37,13 +69,13 @@
 .designVideoContainer::before {
   content: '';
   z-index: 2;
-  opacity: 0.45;
+  opacity: 0.48;
   width: 100%;
   position: absolute;
   top: 0;
   left: 0;
   height: 100%;
-  background: linear-gradient(#00ccff, #d400d4);
+  background: linear-gradient(135deg, #0284c7, #38bdf8 55%, #bae6fd);
 }
 
 @keyframes moveMask {
@@ -71,6 +103,8 @@
   @apply my-8 mx-4 text-7xl z-30 font-extrabold relative;
   @apply md:text-5xl;
   @apply sm:my-4;
+  text-shadow: 0 2px 18px rgba(4, 15, 28, 0.85),
+    0 0 28px rgba(125, 211, 252, 0.25);
 }
 
 .content > h1::before,
@@ -80,9 +114,9 @@
   bottom: -11px;
   left: 0%;
   width: 100%;
-  background: #fff;
+  background: linear-gradient(90deg, #e0f2fe, #7dd3fc, #38bdf8);
   height: 11px;
-  opacity: 0.2;
+  opacity: 0.35;
 }
 
 .content > h1:nth-of-type(1)::before,

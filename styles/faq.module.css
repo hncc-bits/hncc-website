@@ -31,10 +31,10 @@
 }
 
 .body a {
-  @apply text-blue;
+  @apply text-winter-ice;
 }
 
 .body a:hover {
   border-bottom: 1px solid;
-  @apply border-b-blue;
+  @apply border-b-winter-ice;
 }
