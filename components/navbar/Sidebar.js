@@ -4,9 +4,10 @@ import { CgClose } from 'react-icons/cg';
 import Link from 'next/link';
 import styles from './Hamburger.module.css';
 // ✅ Fixed: use logo directly with <img> instead of next/image for Netlify
+import christmasLogo from '../../assets/christmas_theme/christmas-theme-logo.png';
 import Button from '../button/Button';
 
-const Logo = '/hncc-logo.png';
+const Logo = christmasLogo.src;
 
 const SpanStyle = {
   zIndex: 1,
@@ -122,9 +123,7 @@ function Sidebar({ isMounted, unmount }) {
         >
           <Button
             style={{ border: 'none' }}
-            // className="bg-primary-light text-primary hover:text-primary-light xs:!py-3"
-            /* For Christmas theme */
-            className="bg-primary-light text-primary xs:!py-3"
+            className="bg-primary-light text-primary hover:text-primary-light xs:!py-3"
           >
             <span style={SpanStyle}>Join Us</span>
           </Button>

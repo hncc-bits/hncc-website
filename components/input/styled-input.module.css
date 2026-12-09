@@ -13,7 +13,7 @@
 .input {
   @apply text-xl p-2 outline-none border-none;
   background-color: transparent;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid rgba(186, 230, 253, 0.3);
 }
 
 .transform {

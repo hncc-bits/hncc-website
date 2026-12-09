@@ -51,9 +51,22 @@
 }
 
 .content {
-  @apply px-24 pl-32 w-1/2 grid gap-8;
+  @apply px-24 pl-32 w-1/2 grid gap-8 py-8 rounded-2xl;
   @apply xl:pl-28 xl:pr-20 xl:w-[55%];
   @apply lg:px-8 lg:w-full lg:place-items-center lg:text-center;
   @apply sm:gap-6;
   @apply xs:px-4;
+  transition: background 350ms ease, box-shadow 350ms ease, transform 300ms ease;
+}
+
+.content:hover {
+  background: radial-gradient(
+    circle at 40% 35%,
+    rgba(56, 189, 248, 0.11) 0%,
+    rgba(14, 165, 233, 0.05) 52%,
+    rgba(6, 16, 33, 0.32) 100%
+  );
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.18),
+    0 0 48px rgba(125, 211, 252, 0.1),
+    inset 0 0 20px rgba(186, 230, 253, 0.06);
 }
